@@ -52,8 +52,8 @@ Start DPDK vdpa example with SF devices:
 
   $ /tmp/build/examples/dpdk-vdpa -w auxiliary:mlx5_core.sf.4,class=vdpa -- --iface /tmp/vhost-user-
 
-`DPDK VDPA guide <https://doc.dpdk.org/guides/vdpadevs/mlx5.html>`_.
-`DPDK mlx5 VDPA guide <https://doc.dpdk.org/guides/vdpadevs/mlx5.html>`_.
+`DPDK VDPA guide <https://doc.dpdk.org/guides/vdpadevs/mlx5.html>`_. 
+`mlx5 VDPA guide <https://doc.dpdk.org/guides/vdpadevs/mlx5.html>`_.
 
 1.7 Traffic test
 ==================

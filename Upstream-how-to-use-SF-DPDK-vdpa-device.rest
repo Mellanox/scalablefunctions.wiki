@@ -1,7 +1,7 @@
 This section describes how to use DPDK based VDPA device of SF auxiliary device which were configured in `step by step guide <https://github.com/Mellanox/scalablefunctions/wiki/Upstream-step-by-step-guide>`_.
 
-VDPA devices are managed by vdpa management tool from the iproute2 package.
-Its `man page <https://man7.org/linux/man-pages/man8/vdpa.8.html>`_ provides more detailed command options.
+This section starts a DPDK vdpa example applicaiton to create vdpa socket for qemu virtio net interface, starts another DPDK testpmd to forward
+traffice between SF representor and PF.
 
 1. List and view SF device
 --------------------------
@@ -22,14 +22,16 @@ Each SF's sfnum can be read using:
 ==============================================
 ::
 
-  $ ls /sys/bus/auxiliary/devices/mlx5_core.sf.5/infiniband/
+  $ ls /sys/bus/auxiliary/devices/mlx5_core.sf.4/infiniband/
   mlx5_4
 
 1.4 Build DPDK with vdpa example enabled.
 ==============================================
-Add folowing parameter to meson command when configuring dpdk, then build:
+Currently, only mlnx_dpdk 20.11 supports SF. Steps to build DPDK from scratch:
 ::
 
+  $ git clone https://github.com/Mellanox/dpdk.org.git
+  $ cd dpdk.org && git checkout origin/mlnx_dpdk_20.11
   $ meson -Dexamples=vdpa -Dbuildtype=debug /tmp/build
   $ ninja -C /tmp/build
 
@@ -53,5 +55,5 @@ Start DPDK vdpa example with SF devices:
 
 1.7 Traffic test
 ==================
-Start up qemu with vdpa interface, configure virtio interface ip and ping remote side, the traffice
+Start up qemu with vdpa interface, configure virtio interface ip and ping remote side, the traffic
 should be captured on wire.

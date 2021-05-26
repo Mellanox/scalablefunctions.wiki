@@ -12,11 +12,11 @@ Upstream software guide
 * `step by step guide <https://github.com/Mellanox/scalablefunctions/wiki/Upstream-step-by-step-guide>`_
 * `how to use SF netdev and rdma device <https://github.com/Mellanox/scalablefunctions/wiki/Upstream-how-to-use-SF-netdev-and-rdma-device>`_
 * `how to use kernel vdpa device <https://github.com/Mellanox/scalablefunctions/wiki/Upstream-how-to-use-SF-kernel-vdpa-device>`_
-* `how to use DPDK vdpa device  <https://github.com/Mellanox/scalablefunctions/wiki/Upstream-how-to-use-SF-DPDK-vdpa-device>`_
-* `how to use orchestration library <https://github.com/Mellanox/scalablefunctions/wiki/Upstream-orchestration-helper-library>`_
+* `how to use DPDK vdpa device <https://github.com/Mellanox/scalablefunctions/wiki/Upstream-how-to-use-SF-DPDK-vdpa-device>`_
+* `orchestration library for CNI <https://github.com/Mellanox/scalablefunctions/wiki/Upstream-orchestration-helper-library>`_
 
 MLNX_OFED software guide
 ==========================
 * `kernel support <https://github.com/Mellanox/scalablefunctions/wiki/MLNX_OFED-kernel-support>`_
 * `step by step guide <https://github.com/Mellanox/scalablefunctions/wiki/MLNX_OFED-step-by-step-guide>`_
-* `orchestration library <https://github.com/Mellanox/scalablefunctions/wiki/MLNX_OFED-orchestration-helper-library>`_
+* `orchestration library for CNI <https://github.com/Mellanox/scalablefunctions/wiki/MLNX_OFED-orchestration-helper-library>`_

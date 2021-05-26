@@ -35,7 +35,7 @@ View the devlink instance of the SF device:
   $ devlink port show auxiliary/mlx5_core.sf.4/1
   auxiliary/mlx5_core.sf.4/1: type eth netdev enp60s0f0s88 flavour virtual port 0 splittable false
 
-At this point netdevice of the SF can be assigned a DHCP or static IP address. 
+At this point netdevice of the SF can be assigned a DHCP or static IP address.
 A system with NetworkManager enabled, will configure the netdevice by itself.
 
 If user prefers to assign this netdevice to a network namespace to use in a container, user can do

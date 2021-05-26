@@ -200,9 +200,9 @@ View the devlink instance of the SF device:
 3.12 How to use SF devices (RDMA, netdev, vdpa)
 ===============================================
 
-3.12.1 RDMA and netdevice of the SF
-====================================
-`RDMA, netdev usage guide <https://github.com/Mellanox/scalablefunctions/wiki/Upstream-how-to-use-SF-rdma%2C-netdevs>`_.
+3.12.1 netdevice and RDMA Device of the SF
+===========================================
+`netdev and RDMA device usage guide <https://github.com/Mellanox/scalablefunctions/wiki/Upstream-how-to-use-SF-netdev-and-rdma-device>`_.
 
 3.12.2 VDPA device of the SF
 =============================

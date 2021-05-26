@@ -7,7 +7,7 @@
 ### Upstream software guide
 * [[Upstream kernel configuration]]
 * [[Upstream step by step guide]]
-* [[Upstream how to use SF rdma, netdev]]
+* [[Upstream how to use SF netdev and rdma device]]
 * [[Upstream how to use SF kernel vdpa device]]
 * [[Upstream how to use SF DPDK vdpa device]]
 * [[Upstream orchestration helper library]]

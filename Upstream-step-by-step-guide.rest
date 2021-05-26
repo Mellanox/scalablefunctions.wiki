@@ -206,7 +206,7 @@ View the devlink instance of the SF device:
 
 3.12.2 VDPA device of the SF
 =============================
-`vdpa device usaage guide <https://github.com/Mellanox/scalablefunctions/wiki/Upstream-how-to-use-SF-rdma%2C-netdevs>`_.
+`vdpa device usaage guide <https://github.com/Mellanox/scalablefunctions/wiki/Upstream-how-to-use-SF-kernel-vdpa-device>`_.
 
 3.13 Deactivate SF
 ==================

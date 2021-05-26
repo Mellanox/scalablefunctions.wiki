@@ -1,6 +1,6 @@
 This section describes how to use RDMA and netdevice of SF auxiliary device which were configured in `step by step guide <https://github.com/Mellanox/scalablefunctions/wiki/Upstream-step-by-step-guide>`_.
 
-1. List and view SF and its protocol devices (RDMA, netdev)
+1. List and view SF and its protocol devices (netdev, RDMA)
 ----------------------------------------------------------
 1.1  View the auxiliary device of the SF
 =========================================

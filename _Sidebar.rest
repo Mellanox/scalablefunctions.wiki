@@ -8,12 +8,12 @@ Device setup
 
 Upstream software guide
 =======================
-* [[Upstream kernel configuration]]
-* [[Upstream step by step guide]]
-* [[Upstream how to use SF netdev and rdma device]]
-* [[Upstream how to use SF kernel vdpa device]]
-* [[Upstream how to use SF DPDK vdpa device]]
-* [[Upstream orchestration helper library]]
+* `kernel config <https://github.com/Mellanox/scalablefunctions/wiki/Upstream-kernel-configuration>`_
+* `step by step guide <https://github.com/Mellanox/scalablefunctions/wiki/Upstream-step-by-step-guide>`_
+* `how to use SF netdev and rdma device <https://github.com/Mellanox/scalablefunctions/wiki/Upstream-how-to-use-SF-netdev-and-rdma-device>`_
+* `how to use kernel vdpa device <https://github.com/Mellanox/scalablefunctions/wiki/Upstream-how-to-use-SF-kernel-vdpa-device>`_
+* `how to use DPDK vdpa device  <https://github.com/Mellanox/scalablefunctions/wiki/Upstream-how-to-use-SF-DPDK-vdpa-device>`_
+* `how to use orchestration library <https://github.com/Mellanox/scalablefunctions/wiki/Upstream-orchestration-helper-library>`_
 
 MLNX_OFED software guide
 ==========================

@@ -162,6 +162,9 @@ $ devlink port function set pci/0000:06:00.0/32768 state active
 
 3.9  View the auxiliary device of the SF
 =========================================
+View auxiliary devices and their associated protocol (net, rdma, vdpa devices).
+::
+   $  tree -l -L 3 -P "mlx5_core.sf." /sys/bus/auxiliary/devices/
 There can be hundreds of auxiliary SF devices on the auxiliary bus.
 Each SF's auxiliary device contains a unique sfnum and PCI information.
 Each SF's sfnum can be read using:

@@ -17,6 +17,6 @@ Upstream software guide
 
 MLNX_OFED software guide
 ==========================
-* [[MLNX_OFED kernel support]]
-* [[MLNX_OFED step by step guide]]
-* [[MLNX_OFED orchestration helper library]]
+* `kernel support <https://github.com/Mellanox/scalablefunctions/wiki/MLNX_OFED-kernel-support>`_
+* `step by step guide <https://github.com/Mellanox/scalablefunctions/wiki/MLNX_OFED-step-by-step-guide>`_
+* `orchestration library <https://github.com/Mellanox/scalablefunctions/wiki/MLNX_OFED-orchestration-helper-library>`_

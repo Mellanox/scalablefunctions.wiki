@@ -43,6 +43,7 @@ Download::
 
 Install::
 
+  $ yum install -y libmnl-devel
   $ cd iproute2-next
   $ ./configure --prefix=/usr
   $ make -j all

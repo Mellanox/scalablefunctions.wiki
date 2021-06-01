@@ -180,14 +180,30 @@ For faster provisioning, a user can reconfigure and active the SF again without 
 
   $ mlxdevm port del pci/0000:06:00.0/32768
 
-2.12 Set affinity of sf (Optional)
-==================================
-SFs are sharing IRQs, so in order to set affinity of SFs, a new API is required.
-A typical example is split the CPUs between SFs, so that each SF will have dedicated CPUs.
-The default is an empty affinty mask.
-In case the SF is fully probe, devlink reload is required for the command to take affect.
+2.12 Set affinity of SF (Optional)
+===================================
+SFs are sharing IRQs either with peer SFs or with parent PF.
+To get best performance, it is desired to set the SF's cpu affinity.
+Setting SF's cpu affinity ensures that SF consumes resources and handles packets only on the CPU mentioned.
 
+A typical example would be a 200 core system and each SF is attached on one cpu.
+In another example, a 64 core system, running 256 containers, and each SF is given cpu affinity of maximum of 8 cpus.
+Such as
+SF-0 -> affinity = 0-7.
+SF-1 -> affinity = 8-15.
+SF-2 -> affinity = 16-23.
+[...]
+SF-8 -> affinity = 0-7.
+
+With above scheme, SF=0 and SF=8 will use cpu cores 0 to 7.
+By default SFs do not have cpu affinity setup.
 ::
 
   $ mlxdevm dev param set auxiliary/mlx5_core.sf.2 name cpu_affinity value 0-2,5 cmode driverinit
+
+After setting the cpu affinity, user must reload the instance for cpu affinity to take effect.
+::
+
   $ devlink dev reload auxiliary/mlx5_core.sf.2
+
+If SFs are used for container, once SF is reloaded, its netdevice and rdma device should be assign to the net namespace.

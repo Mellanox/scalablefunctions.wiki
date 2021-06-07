@@ -56,7 +56,7 @@ DPU device support matrix and config
      - PF_BAR2_ENABLE=0 PER_PF_NUM_SF=1 PF_TOTAL_SF=0 SRIOV_EN=0 NUM_OF_VFS=0
    * - DPU Bluefield-2
      - 24.30.1004
-     - 400
+     - 480
      - 4
      - 16
      - PF_BAR2_ENABLE=0 PER_PF_NUM_SF=1 PF_TOTAL_SF=480 PF_SF_BAR_SIZE=10 SRIOV_EN=0

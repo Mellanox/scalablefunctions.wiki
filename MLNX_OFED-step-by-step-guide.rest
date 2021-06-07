@@ -208,7 +208,7 @@ After setting the cpu affinity, user must reload the instance for cpu affinity t
 
 If SFs are used for container, once SF is reloaded, its netdevice and rdma device should be assign to the net namespace.
 
-2.12 SFs with bonding (Optional)
+2.13 SFs with bonding (Optional)
 ===================================
 When physical port netdevice (aka uplink) representor is used with bonding driver, SF traffic flows through this bond interface.
 When user prefers such bonding configuration, user must follow below sequence.

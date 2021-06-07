@@ -139,6 +139,7 @@ $ mlxdevm port function set pci/0000:06:00.0/32768 state active
 2.9  View the auxiliary device of the SF
 =========================================
 ::
+
   $ tree -l -L 3 -P "mlx5_core.sf." /sys/bus/auxiliary/devices/
 
   $ devlink dev show

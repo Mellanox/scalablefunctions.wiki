@@ -57,7 +57,7 @@ SF after addition is still not usable for the end user application. It can be us
       hw_addr 00:00:00:00:00:00 state inactive opstate detached
 
 When a SF is added for the external controller, such as on DPU/smartnic, user needs to supply the controller number.
-In a single host DPU case, there is only one controller starting with controller number = 1.
+In a single host DPU case, there is only one external controller starting with controller number = 1.
 
 Example of adding SF for the PF 0 of the external controller 1:
 ::
@@ -66,6 +66,9 @@ Example of adding SF for the PF 0 of the external controller 1:
   pci/0000:06:00.0/32768: type eth netdev eth6 flavour pcisf controller 1 pfnum 0 sfnum 88 splittable false
     function:
       hw_addr 00:00:00:00:00:00 state inactive opstate detached
+
+Notice the difference in controller number 0 vs 1. SFs on the DPU root complex are created with implicit controller = 0.
+While the SFs on the external host controller by the DPU are created using controller = 1.
 
 2.4 Show the newly added devlink port
 =====================================

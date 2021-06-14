@@ -1,7 +1,7 @@
 1. Device configuration
 -----------------------
 This is a step by step guide for ConnectX-5. For other devices firmware version or maximum limit may vary.
-Please check respective sections for it.
+Please check respective sections for it. For DPU users, minor changes in the command examples are described in individual command(s).
 
 1.1 Update firmware
 ===================

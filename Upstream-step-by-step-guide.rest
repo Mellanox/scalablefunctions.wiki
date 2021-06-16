@@ -10,10 +10,28 @@ Minimum firmware version needed is 20.30.1004 It can be downloaded from `firmwar
 
 1.2 Enable support
 ==================
-Once firmware is updated, enable scalable function support in device.
+Once firmware is updated, enable scalable function support in the device.
+Scalable functions support must be enabled on the PF where SFs will be used.
 ::
 
-$ mlxconfig -d 0000:06:00.0 s PF_BAR2_ENABLE=0 PER_PF_NUM_SF=1 PF_TOTAL_SF=236 PF_SF_BAR_SIZE=10
+$ mlxconfig -d 0000:06:00.0 s PF_BAR2_ENABLE=0 PER_PF_NUM_SF=1 PF_TOTAL_SF=252 PF_SF_BAR_SIZE=10 SRIOV_EN=0
+
+When SFs to be used in the external controller of the DPU, user must enable SFs on the external host PF.
+(a) Disable global symmetrical MSI-X configuration in external host PF.
+::
+
+$ mlxconfig -d 0000:06:00.0 s NUM_PF_MSIX_VALID=0
+
+(b) Enable per PF MSI-X configuration in external host PF.
+::
+
+$ mlxconfig -d 0000:06:00.0 s PF_NUM_PF_MSIX_VALID=1
+
+(c) Setup MSI-X vectors per PF, it should be 4 times the number of SFs configured.
+For example, when PF_TOTAL_SF=250, configure MSI-X vectors to be 1000.
+::
+
+$ mlxconfig -d 0000:06:00.0 s PF_TOTAL_SF=250 PF_NUM_PF_MSIX=1000 PF_BAR2_ENABLE=0 PER_PF_NUM_SF=1 PF_SF_BAR_SIZE=10 SRIOV_EN=0
 
 1.3 Cold reboot
 ===============

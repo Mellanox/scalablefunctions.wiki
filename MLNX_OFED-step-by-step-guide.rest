@@ -27,11 +27,14 @@ $ mlxconfig -d 0000:06:00.0 s NUM_PF_MSIX_VALID=0
 
 $ mlxconfig -d 0000:06:00.0 s PF_NUM_PF_MSIX_VALID=1
 
-(c) Setup MSI-X vectors per PF, it should be 4 times the number of SFs configured.
+(c) Setup MSI-X vectors per PF. It should be twice the number of SFs configured.
 For example, when PF_TOTAL_SF=250, configure MSI-X vectors to be 1000.
 ::
 
 $ mlxconfig -d 0000:06:00.0 s PF_TOTAL_SF=250 PF_NUM_PF_MSIX=1000 PF_BAR2_ENABLE=0 PER_PF_NUM_SF=1 PF_SF_BAR_SIZE=10 SRIOV_EN=0
+
+Note: MSI-X and high number of SFs requires larger BAR2 size. Some older BIOS/system may not be capable of supporting high BAR size.
+Hence, user should enable per PF MSI-X vectors or high SFs carefully.
 
 1.3 Cold reboot
 ===============

@@ -139,6 +139,13 @@ In future, an explicit option will be added to deterministically add the netdev 
 
 $ mlxdevm port function set pci/0000:06:00.0/32768 state active
 
+On DPU(BlueField), need additional steps to bind SF to netdev correctly:
+
+::
+
+$ echo mlx5_core.sf.5 > /sys/bus/auxiliary/drivers/mlx5_core.sf_cfg/unbind
+$ echo mlx5_core.sf.5 > /sys/bus/auxiliary/drivers/mlx5_core.sf/bind
+
 2.8 View the new state of the SF
 ================================
 ::

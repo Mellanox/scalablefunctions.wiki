@@ -75,7 +75,7 @@ Connect-X device support matrix and config
      - 20.31.1012
      - 500
      - 0
-     - PF_BAR2_ENABLE=0 PER_PF_NUM_SF=1 PF_TOTAL_SF=500 PF_SF_BAR_SIZE=10 SRIOV_EN=0 NUM_OF_VFS=0 PF_NUM_PF_MSIX_VALID=1 PF_NUM_PF_MSIX=2048 (Should be done only on one PF on a dual PF NIC).
+     - PF_BAR2_ENABLE=0 PER_PF_NUM_SF=1 PF_TOTAL_SF=500 PF_SF_BAR_SIZE=10 SRIOV_EN=0 NUM_OF_VFS=0 PF_NUM_PF_MSIX_VALID=1 PF_NUM_PF_MSIX=2047 (Should be done only on one PF on a dual PF NIC).
    * - ConnectX-6-DX
      - 20.31.1012
      - 236

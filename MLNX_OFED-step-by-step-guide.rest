@@ -16,6 +16,9 @@ Scalable functions support must be enabled on the PF where SFs will be used.
 
 $ mlxconfig -d 0000:06:00.0 s PF_BAR2_ENABLE=0 PER_PF_NUM_SF=1 PF_TOTAL_SF=252 PF_SF_BAR_SIZE=10 SRIOV_EN=0
 
+Note: In above example SR-IOV is disabled. However it is NOT mandatory to disable SR-IOV. 
+SFs and VFs can coexist.
+
 When SFs to be used in the external controller of the DPU, user must enable SFs on the external host PF.
 
 (a) Disable global symmetrical MSI-X configuration in external host PF.

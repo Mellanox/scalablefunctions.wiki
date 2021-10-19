@@ -66,11 +66,11 @@ Create a file /etc/udev/rules.d/83-mlnx-sf-name.rules
 .. code-block:: bash
 
     SUBSYSTEM=="net", ACTION=="add", ATTR{phys_switch_id}!="", ATTR{phys_port_name}!="", ATTR{phys_port_name}=="*pf*sf*" \
-        IMPORT{program}="sf-rep-netdev-rename $attr{phys_port_name} $attr{ifindex}" \
+        IMPORT{program}="/sbin/sf-rep-netdev-rename $attr{phys_port_name} $attr{ifindex}" \
         NAME="$env{NAME}"
 
     SUBSYSTEM=="net", SUBSYSTEMS=="auxiliary", ACTION=="add", ATTRS{sfnum}!="", \
-        IMPORT{program}="auxdev-sf-netdev-rename $attr{sfnum} $attr{ifindex}" \
+        IMPORT{program}="/sbin/auxdev-sf-netdev-rename $attr{sfnum} $attr{ifindex}" \
         NAME="$env{SF_NETDEV_NAME}"
 
 3.1.2 Setup SF representor rename file

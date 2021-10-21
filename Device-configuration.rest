@@ -68,9 +68,9 @@ Connect-X device support matrix and config
 
    * - Device
      - Minimum firmware version
-     - Maximum scalable functions (on eswitch PF)
+     - Maximum scalable functions
      - Maximum virtual functions
-     - Config (mlxconfig) on eswitch PF
+     - Config (mlxconfig) on PF
    * - ConnectX-6-DX
      - 20.31.1012
      - 500

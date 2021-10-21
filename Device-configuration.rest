@@ -46,7 +46,7 @@ DPU device support matrix and config
      - 500
      - 0
      - PF_BAR2_ENABLE=0 PER_PF_NUM_SF=1 PF_TOTAL_SF=2 PF_SF_BAR_SIZE=10 SRIOV_EN=0
-     - PF_BAR2_ENABLE=0 PER_PF_NUM_SF=1 PF_TOTAL_SF=500 PF_SF_BAR_SIZE=10 SRIOV_EN=0 NUM_OF_VFS=0 PF_NUM_PF_MSIX_VALID=1 PF_NUM_PF_MSIX =2047
+     - PF_BAR2_ENABLE=0 PER_PF_NUM_SF=1 PF_TOTAL_SF=500 PF_SF_BAR_SIZE=10 SRIOV_EN=0 NUM_OF_VFS=0 PF_NUM_PF_MSIX_VALID=1 PF_NUM_PF_MSIX=2047
    * - DPU Bluefield-2
      - 24.31.1012
      - 500
@@ -72,12 +72,12 @@ Connect-X device support matrix and config
      - Maximum virtual functions
      - Config (mlxconfig) on PF
    * - ConnectX-6-DX
-     - 20.31.1012
+     - 22.31.1012
      - 500
      - 0
      - PF_BAR2_ENABLE=0 PER_PF_NUM_SF=1 PF_TOTAL_SF=500 PF_SF_BAR_SIZE=10 SRIOV_EN=0 NUM_OF_VFS=0 PF_NUM_PF_MSIX_VALID=1 PF_NUM_PF_MSIX=2047 (Should be done only on one PF on a dual PF NIC).
    * - ConnectX-6-DX
-     - 20.31.1012
+     - 22.31.1012
      - 236
      - 16
      - PF_BAR2_ENABLE=0 PER_PF_NUM_SF=1 PF_TOTAL_SF=236 PF_SF_BAR_SIZE=10 SRIOV_EN=1 NUM_OF_VFS=16 PF_NUM_PF_MSIX_VALID=1 PF_NUM_PF_MSIX=1024
@@ -97,12 +97,12 @@ Connect-X device support matrix and config
      - 16
      - PF_BAR2_ENABLE=0 PER_PF_NUM_SF=1 PF_TOTAL_SF=236 PF_SF_BAR_SIZE=10 SRIOV_EN=1 NUM_OF_VFS=16
    * - ConnectX-6-LX
-     - 20.31.1012
+     - 26.31.1012
      - 236
      - 16
      - PF_BAR2_ENABLE=0 PER_PF_NUM_SF=1 PF_TOTAL_SF=236 PF_SF_BAR_SIZE=10 SRIOV_EN=1 NUM_OF_VFS=16 PF_NUM_PF_MSIX_VALID=1 PF_NUM_PF_MSIX=512
    * - ConnectX-6-LX
-     - 20.31.1012
+     - 26.31.1012
      - 500
      - 0
      - PF_BAR2_ENABLE=0 PER_PF_NUM_SF=1 PF_TOTAL_SF=500 PF_SF_BAR_SIZE=10 SRIOV_EN=1 NUM_OF_VFS=0 PF_NUM_PF_MSIX_VALID=1 PF_NUM_PF_MSIX=512

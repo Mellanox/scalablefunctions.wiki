@@ -186,7 +186,7 @@ $ echo mlx5_core.sf.5 > /sys/bus/auxiliary/drivers/mlx5_core.sf/bind
 ::
 
   $ devlink port show auxiliary/mlx5_core.sf.4/1
-  auxiliary/mlx5_core.sf.4/1: type eth netdev enp6s0f0s88 flavour virtual port 0
+  auxiliary/mlx5_core.sf.4/1: type eth netdev enp6s0f0s88 flavour physical port 0 splittable false
 
 Netdevice and RDMA device can be seen using iproute2 tools.
 

@@ -305,7 +305,7 @@ View the devlink instance of the SF device:
 ::
 
   $ devlink port show auxiliary/mlx5_core.sf.4/1
-  auxiliary/mlx5_core.sf.4/1: type eth netdev enp60s0f0s88 flavour virtual port 0 splittable false
+  auxiliary/mlx5_core.sf.4/1: type eth netdev enp60s0f0s88 flavour virtual splittable false
 
 3.13 View the RDMA device for the SF
 ====================================

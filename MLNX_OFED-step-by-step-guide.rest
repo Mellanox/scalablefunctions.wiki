@@ -31,7 +31,7 @@ $ mlxconfig -d 0000:06:00.0 s NUM_PF_MSIX_VALID=0
 
 $ mlxconfig -d 0000:06:00.0 s PF_NUM_PF_MSIX_VALID=1
 
-(c) Setup MSI-X vectors per PF. It should be for times the number of SFs configured.
+(c) Setup MSI-X vectors per PF. It should be four times the number of SFs configured.
 For example, when PF_TOTAL_SF=250, configure MSI-X vectors to be 1000.
 ::
 

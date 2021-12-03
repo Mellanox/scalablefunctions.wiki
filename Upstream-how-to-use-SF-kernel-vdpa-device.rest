@@ -101,6 +101,15 @@ When starting a VM, /dev/vhost-vdpa-0 device should be assigned to the the VM as
           -cpu host \
           2>&1 | tee vm.log
 
+If using XML file for VM configuration, user can add below entry for adding vdpa's vhost device to the VM.
+::
+
+  <devices>
+    <interface type='vdpa'>
+      <source dev='/dev/vhost-vdpa-0'/>
+    </interface>
+  </devices>
+
 1.9 Delete VDPA device
 ======================
 Once user completed the use of VDPA device, it should be deleted by specifying the vdpa device name.

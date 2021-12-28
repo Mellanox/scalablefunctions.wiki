@@ -47,9 +47,6 @@ In case scalable functions are desired on the external host controller, please c
 
 2. Software control and commands
 ----------------------------------
-Scalable functions are managed using mlxdevm tool supplied with iproute2 package.
-It is located at /opt/mellanox/iproute2/sbin/mlxdevm
-
 Scalable functions uses 4 step process from create to use as shown below.
 
 .. image:: pictures/create-config-deploy-use.png
@@ -72,6 +69,9 @@ Scalable functions uses 4 step process from create to use as shown below.
 
 2.3 Add one SF
 ==============
+Scalable functions are managed using mlxdevm tool supplied with iproute2 package.
+It is located at /opt/mellanox/iproute2/sbin/mlxdevm
+
 SF after addition is still not usable for the end user application. It can be usable after configuration and activation.
 
 ::

@@ -24,7 +24,7 @@ When SFs to be used in the external controller of the DPU, user must enable SFs 
 (a) Disable global symmetrical MSI-X configuration in external host PF.
 ::
 
-$ mlxconfig -d 0000:06:00.0 s NUM_PF_MSIX_VALID=0
+$ mlxconfig -d 0000:03:00.0 s NUM_PF_MSIX_VALID=0
 
 (b) Enable per PF MSI-X configuration in external host PF.
 ::

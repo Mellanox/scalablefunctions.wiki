@@ -14,7 +14,7 @@ Once firmware is updated, enable scalable function support in the device.
 Scalable functions support must be enabled on the PF where SFs will be used.
 ::
 
-$ mlxconfig -d 0000:06:00.0 s PF_BAR2_ENABLE=0 PER_PF_NUM_SF=1 PF_TOTAL_SF=252 PF_SF_BAR_SIZE=10 SRIOV_EN=0
+$ mlxconfig -d 0000:03:00.0 s PF_BAR2_ENABLE=0 PER_PF_NUM_SF=1 PF_TOTAL_SF=252 PF_SF_BAR_SIZE=10 SRIOV_EN=0
 
 Note: In above example SR-IOV is disabled. However it is NOT mandatory to disable SR-IOV. 
 SFs and VFs can coexist.
@@ -29,13 +29,13 @@ $ mlxconfig -d 0000:06:00.0 s NUM_PF_MSIX_VALID=0
 (b) Enable per PF MSI-X configuration in external host PF.
 ::
 
-$ mlxconfig -d 0000:06:00.0 s PF_NUM_PF_MSIX_VALID=1
+$ mlxconfig -d 0000:03:00.0 s PF_NUM_PF_MSIX_VALID=1
 
 (c) Setup MSI-X vectors per PF. It should be four times the number of SFs configured.
 For example, when PF_TOTAL_SF=250, configure MSI-X vectors to be 1000.
 ::
 
-$ mlxconfig -d 0000:06:00.0 s PF_TOTAL_SF=250 PF_NUM_PF_MSIX=1000 PF_BAR2_ENABLE=0 PER_PF_NUM_SF=1 PF_SF_BAR_SIZE=10 SRIOV_EN=0
+$ mlxconfig -d 0000:03:00.0 s PF_TOTAL_SF=250 PF_NUM_PF_MSIX=1000 PF_BAR2_ENABLE=0 PER_PF_NUM_SF=1 PF_SF_BAR_SIZE=10 SRIOV_EN=0
 
 Note: MSI-X and high number of SFs requires larger BAR2 size. Some older BIOS/system may not be capable of supporting high BAR size.
 Hence, user should enable per PF MSI-X vectors or high SFs carefully.
@@ -57,15 +57,15 @@ Scalable functions uses 4 step process from create to use as shown below.
 =================================
 ::
 
-  $ devlink dev eswitch set pci/0000:06:00.0 mode switchdev
-  $ devlink dev eswitch show pci/0000:06:00.0
+  $ devlink dev eswitch set pci/0000:03:00.0 mode switchdev
+  $ devlink dev eswitch show pci/0000:03:00.0
 
 2.2 Show the physical (aka uplink) port of the PF
 ==================================================
 ::
 
   $ devlink port show
-  pci/0000:06:00.0/65535: type eth netdev ens2f0np0 flavour physical port 0 splittable false
+  pci/0000:03:00.0/65535: type eth netdev ens3f0np0 flavour physical port 0 splittable false
 
 2.3 Add one SF
 ==============
@@ -76,8 +76,8 @@ SF after addition is still not usable for the end user application. It can be us
 
 ::
 
-  $ mlxdevm port add pci/0000:06:00.0 flavour pcisf pfnum 0 sfnum 88
-  pci/0000:06:00.0/32768: type eth netdev eth6 flavour pcisf controller 0 pfnum 0 sfnum 88
+  $ mlxdevm port add pci/0000:03:00.0 flavour pcisf pfnum 0 sfnum 88
+  pci/0000:03:00.0/32768: type eth netdev eth6 flavour pcisf controller 0 pfnum 0 sfnum 88
     function:
       hw_addr 00:00:00:00:00:00 state inactive opstate detached
 
@@ -87,8 +87,8 @@ In a single host DPU case, there is only one external controller starting with c
 Example of adding SF for the PF 0 of the external controller 1:
 ::
 
-  $ mlxdevm port add pci/0000:06:00.0 flavour pcisf pfnum 0 sfnum 88 controller 1
-  pci/0000:06:00.0/32768: type eth netdev eth6 flavour pcisf controller 1 pfnum 0 sfnum 88 splittable false
+  $ mlxdevm port add pci/0000:03:00.0 flavour pcisf pfnum 0 sfnum 88 controller 1
+  pci/0000:03:00.0/32768: type eth netdev eth6 flavour pcisf controller 1 pfnum 0 sfnum 88 splittable false
     function:
       hw_addr 00:00:00:00:00:00 state inactive opstate detached
 
@@ -100,14 +100,14 @@ While the SFs on the external host controller by the DPU are created using contr
 Show the SF by port index or by its representor device
 ::
 
-  $ mlxdevm port show ens2f0npf0sf88
+  $ mlxdevm port show en3f0pf0sf88
 
 Or
 
 ::
 
-  $ mlxdevm port show pci/0000:06:00.0/32768
-  pci/0000:06:00.0/32768: type eth netdev eth6 flavour pcisf controller 0 pfnum 0 sfnum 88
+  $ mlxdevm port show pci/0000:03:00.0/32768
+  pci/0000:03:00.0/32768: type eth netdev en3f0pf0sf4 flavour pcisf controller 0 pfnum 0 sfnum 88
     function:
       hw_addr 00:00:00:00:00:00 state inactive opstate detached
 
@@ -115,7 +115,7 @@ Or
 =================================
 ::
 
-  $ mlxdevm port function set pci/0000:06:00.0/32768 hw_addr 00:00:00:00:88:88
+  $ mlxdevm port function set pci/0000:03:00.0/32768 hw_addr 00:00:00:00:88:88
 
 2.6 Configure OVS (openvswitch)
 ===============================
@@ -123,9 +123,9 @@ Or
 
   $ systemctl start openvswitch
   $ ovs-vsctl add-br network1
-  $ ovs-vsctl add-port network1 ens2f0npf0sf88
+  $ ovs-vsctl add-port network1 en3f0pf0sf88
   $ ip link set dev ens2f0npf0sf88 up
-  $ ovs-vsctl add-port network1 ens2f0np0
+  $ ovs-vsctl add-port network1 ens3f0np0
   $ ip link set dev ens2f0np0 up
 
 2.7  Now activate the SF
@@ -140,7 +140,7 @@ In future, an explicit option will be added to deterministically add the netdev 
 
 ::
 
-$ mlxdevm port function set pci/0000:06:00.0/32768 state active
+$ mlxdevm port function set pci/0000:03:00.0/32768 state active
 
 On DPU(BlueField), need additional steps to unbind SF from config driver and bind SF to mlx5_core.sf driver correctly:
 
@@ -156,9 +156,9 @@ $ echo mlx5_core.sf.5 > /sys/bus/auxiliary/drivers/mlx5_core.sf/bind
   $ mlxdevm port show ens2f0npf0sf88 -jp
   {
      "port": {
-        "pci/0000:06:00.0/32768": {
+        "pci/0000:03:00.0/32768": {
            "type": "eth",
-           "netdev": "ens2f0npf0sf88",
+           "netdev": "en3f0pf0sf4",
            "flavour": "pcisf",
            "controller": 0,
            "pfnum": 0,
@@ -186,7 +186,7 @@ $ echo mlx5_core.sf.5 > /sys/bus/auxiliary/drivers/mlx5_core.sf/bind
 ::
 
   $ devlink port show auxiliary/mlx5_core.sf.4/1
-  auxiliary/mlx5_core.sf.4/1: type eth netdev enp6s0f0s88 flavour physical port 0 splittable false
+  auxiliary/mlx5_core.sf.4/1: type eth netdev enp3s0f0s88 flavour physical port 0 splittable false
 
 Netdevice and RDMA device can be seen using iproute2 tools.
 
@@ -206,7 +206,7 @@ This ensures a graceful hot unplug.
 
 ::
 
-  $ mlxdevm port function set pci/0000:06:00.0/32768 state inactive
+  $ mlxdevm port function set pci/0000:03:00.0/32768 state inactive
 
 2.12 Delete SF
 ==============
@@ -215,7 +215,7 @@ For faster provisioning, a user can reconfigure and active the SF again without 
 
 ::
 
-  $ mlxdevm port del pci/0000:06:00.0/32768
+  $ mlxdevm port del pci/0000:03:00.0/32768
 
 2.12 Set affinity of SF (Optional)
 ===================================

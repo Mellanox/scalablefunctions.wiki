@@ -47,8 +47,17 @@ If user prefers to assign this netdevice to a network namespace to use in a cont
 
 ::
 
-  $ ip netns add f00
+  $ ip netns add foo
   $ ip link set dev enp60s0f0s88 netns foo
+
+User must assign IP address statically or using DHCP and bring up the link in the foo namespace.
+For example for static ip address assignment
+
+::
+
+  $ ip netns exec foo ip addr add dev enp60s0f0s88 192.168.1.88/24
+  $ ip netns exec foo ip link set dev enp60s0f0s88 up
+
 
 1.3 View the RDMA device for the SF
 ====================================

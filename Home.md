@@ -52,6 +52,11 @@ This makes the device light weight.
 3. SFs share MSI-X vectors with owner PCI PF and other peer SFs.
 This reduces the demand on total number of vectors in hardware and platform interrupt controller.
 
+4. SFs can be deployed from the DPU in cloud native manner.
+This avoid cross system synchronization in representor setup. In other words, administrator can fully setup
+the SF, its representor, QoS, needed encap rules, needed parameters of SF, before hotplugging the SF in the
+host environment where it will be used.
+
 [1]: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/networking/devlink/devlink-port.rst?h=v5.13#n125
 [2]: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/networking/device_drivers/ethernet/mellanox/mlx5.rst?h=v5.12-rc3#n186
 [3]: https://github.com/Mellanox/scalablefunctions/wiki/Upstream-step-by-step-guide

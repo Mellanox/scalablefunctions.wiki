@@ -314,7 +314,7 @@ For example, enable netdev and rdma devices.
 
  $ devlink dev param set auxiliary/mlx5_core.sf.4 name enable_eth value true cmode driverinit
  $ devlink dev param set auxiliary/mlx5_core.sf.4 name enable_rdma value true cmode driverinit
-
+ $ devlink dev reload auxiliary/mlx5_core.sf.4
 
 3.13 View the port and netdevice associated with the SF
 =======================================================

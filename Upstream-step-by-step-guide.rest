@@ -300,32 +300,48 @@ View the devlink instance of the SF device:
   $ devlink dev show
   devlink dev show auxiliary/mlx5_core.sf.4
 
-3.12 View the port and netdevice associated with the SF
+3.12 Set all SF specific device parameters 
+===========================================
+
+By default all the upper layer devices such as netdev, rdma, vdpa devices are disabled for the SF
+which are located on the eswitch PF.
+
+NOTE: This step is not applicable for the SFs located on the external controller.
+
+Enable these devices explicitly.
+For example, enable netdev and rdma devices.
+::
+
+ $ devlink dev param set auxiliary/mlx5_core.sf.4 name enable_eth value true cmode driverinit
+ $ devlink dev param set auxiliary/mlx5_core.sf.4 name enable_rdma value true cmode driverinit
+
+
+3.13 View the port and netdevice associated with the SF
 =======================================================
 ::
 
   $ devlink port show auxiliary/mlx5_core.sf.4/1
   auxiliary/mlx5_core.sf.4/1: type eth netdev enp60s0f0s88 flavour virtual splittable false
 
-3.13 View the RDMA device for the SF
+3.14 View the RDMA device for the SF
 ====================================
 ::
 
   $ rdma dev show
   $ ls /sys/bus/auxiliary/devices/mlx5_core.sf.4/infiniband/
 
-3.14 How to use SF devices (RDMA, netdev, vdpa)
+3.15 How to use SF devices (RDMA, netdev, vdpa)
 ===============================================
 
-3.14.1 netdevice and RDMA Device of the SF
+3.15.1 netdevice and RDMA Device of the SF
 ===========================================
 `netdev and RDMA device usage guide <https://github.com/Mellanox/scalablefunctions/wiki/Upstream-how-to-use-SF-netdev-and-rdma-device>`_.
 
-3.14.2 VDPA device of the SF
+3.15.2 VDPA device of the SF
 =============================
 `vdpa device usage guide <https://github.com/Mellanox/scalablefunctions/wiki/Upstream-how-to-use-SF-kernel-vdpa-device>`_.
 
-3.15 Deactivate SF
+3.16 Deactivate SF
 ==================
 Once SF usage is complete, deactivate the SF. This will trigger driver unload in the host system.
 Once SF is deactivated, its operational state will change to be "detached".
@@ -336,7 +352,7 @@ This ensures a graceful hot unplug.
 
   $ devlink port function set pci/0000:06:00.0/32768 state inactive
 
-3.16 Delete SF
+3.17 Delete SF
 ==============
 Finally once the state is "inactive" and operational state is "detached", user can safely delete the SF.
 For faster provisioning, a user can reconfigure and active the SF again without deletion.

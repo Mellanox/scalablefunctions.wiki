@@ -45,16 +45,7 @@ View the management device of the SF device:
   auxiliary/mlx5_core.sf.4
     supported_classes net
 
-1.4 Unload RDMA and netdevice of a SF
-======================================
-In order to efficiently use the VDPA device of a SF, user should disable RDMA and netdevice of the SF.
-This is achieved by unload RDMA and netdevice driver of the SF.
-::
-
-    $ mlx5_core.rdma.4 > /sys/bus/auxiliary/devices/mlx5_core.sf.4/mlx5_core.rdma.4/driver/unbind
-    $ mlx5_core.eth.4 > /sys/bus/auxiliary/devices/mlx5_core.sf.4/mlx5_core.eth.4/driver/unbind
-
-1.5 Create the vdpa device that can be assigned via vhost
+1.4 Create the vdpa device that can be assigned via vhost
 ==========================================================
 VDPA device must be explicitly created by the user to use it.
 ::
@@ -67,7 +58,7 @@ At this point VDPA device is created and located on vdpa bus.
 
   $ ls /sys/bus/vdpa/devices/vdpa0
 
-1.6 Bind vhost-vdpa driver to the VDPA device
+1.5 Bind vhost-vdpa driver to the VDPA device
 ==============================================
 A VDPA device must be bound to vhost driver to assign a VDPA device to a VM.
 ::
@@ -75,7 +66,7 @@ A VDPA device must be bound to vhost driver to assign a VDPA device to a VM.
    $ readlink /sys/bus/vdpa/devices/vdpa0/driver
    ../../bus/vdpa/drivers/vhost_vdpa
 
-1.7 Find out vhost-vdpa device to assign to a VM
+1.6 Find out vhost-vdpa device to assign to a VM
 =================================================
 When a VDPA device is attached to the vhost-vdpa driver, a vhost-vdpa character device is created.
 This can be found at:
@@ -86,7 +77,7 @@ This can be found at:
 This vhost-vdpa-0 device is located at /dev/vhost-vdpa-0.
 When starting a VM, /dev/vhost-vdpa-0 device should be assigned to the the VM as described below.
 
-1.8 Assign VHOST VDPA device to VM
+1.7 Assign VHOST VDPA device to VM
 ==================================
 :: 
 
@@ -110,8 +101,8 @@ If using XML file for VM configuration, user can add below entry for adding vdpa
     </interface>
   </devices>
 
-1.9 Delete VDPA device
-======================
+1.8 Delete VDPA device after use
+=================================
 Once user completed the use of VDPA device, it should be deleted by specifying the vdpa device name.
 ::
 

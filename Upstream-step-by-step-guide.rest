@@ -316,6 +316,12 @@ For example, enable netdev and rdma devices.
  $ devlink dev param set auxiliary/mlx5_core.sf.4 name enable_rdma value true cmode driverinit
  $ devlink dev reload auxiliary/mlx5_core.sf.4
 
+If user wants to use only the vdpa device of the SF, only enable the vdpa auxiliary device.
+::
+
+ $ devlink dev param set auxiliary/mlx5_core.sf.4 name enable_vnet value true cmode driverinit
+ $ devlink dev reload auxiliary/mlx5_core.sf.4
+
 3.13 View the port and netdevice associated with the SF
 =======================================================
 ::

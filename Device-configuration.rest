@@ -3,7 +3,7 @@ Scalable functions are disabled by default in the device. User must enable them 
 Scalable functions have very little device configuration.
 It includes enabling total number of scalable functions and PCI BAR size.
 
-Scalable function configuration is done using `mlxconfig <https://docs.mellanox.com/pages/viewpage.action?pageId=19811008>`_
+Scalable function device (firmware) configuration is done using `mlxconfig <https://docs.mellanox.com/pages/viewpage.action?pageId=19811008>`_
 tool.
 
 Quick example

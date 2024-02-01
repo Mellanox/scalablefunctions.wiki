@@ -172,7 +172,30 @@ $ echo mlx5_core.sf.5 > /sys/bus/auxiliary/drivers/mlx5_core.sf/bind
       }
     }
 
-2.9  View the auxiliary device of the SF
+
+2.9 Set all SF specific device parameters 
+===========================================
+
+By default all the upper layer devices such as netdev, rdma, vdpa devices are disabled for the SF
+which are located on the eswitch PF.
+
+NOTE: This step is not applicable for the SFs located on the external controller.
+
+Enable these devices explicitly.
+For example, enable netdev and rdma devices.
+::
+
+ $ devlink dev param set auxiliary/mlx5_core.sf.4 name enable_eth value true cmode driverinit
+ $ devlink dev param set auxiliary/mlx5_core.sf.4 name enable_rdma value true cmode driverinit
+ $ devlink dev reload auxiliary/mlx5_core.sf.4
+
+If user wants to use only the vdpa device of the SF, only enable the vdpa auxiliary device.
+::
+
+ $ devlink dev param set auxiliary/mlx5_core.sf.4 name enable_vnet value true cmode driverinit
+ $ devlink dev reload auxiliary/mlx5_core.sf.4
+
+2.10  View the auxiliary device of the SF
 =========================================
 ::
 
@@ -181,7 +204,7 @@ $ echo mlx5_core.sf.5 > /sys/bus/auxiliary/drivers/mlx5_core.sf/bind
   $ devlink dev show
   devlink dev show auxiliary/mlx5_core.sf.4
 
-2.10 View the port and netdevice associated with the SF
+2.11 View the port and netdevice associated with the SF
 =======================================================
 ::
 
@@ -197,7 +220,7 @@ Netdevice and RDMA device can be seen using iproute2 tools.
 
 At this stage orchestration software or user should assign IP address and use it for application.
 
-2.11 Deactivate SF
+2.12 Deactivate SF
 ==================
 Once SF usage is complete, deactivate the SF. This will trigger driver unload in the host system.
 Once SF is deactivated, its operational state will change to be "detached".
@@ -208,7 +231,7 @@ This ensures a graceful hot unplug.
 
   $ mlxdevm port function set pci/0000:03:00.0/32768 state inactive
 
-2.12 Delete SF
+2.13 Delete SF
 ==============
 Finally once the state is "inactive" and operational state is "detached", user can safely delete the SF.
 For faster provisioning, a user can reconfigure and active the SF again without deletion.
@@ -217,7 +240,7 @@ For faster provisioning, a user can reconfigure and active the SF again without 
 
   $ mlxdevm port del pci/0000:03:00.0/32768
 
-2.12 Set affinity of SF (Optional)
+2.14 Set affinity of SF (Optional)
 ===================================
 SFs are sharing IRQs either with peer SFs or with parent PF.
 To get best performance, it is desired to set the SF's cpu affinity.
@@ -245,7 +268,7 @@ After setting the cpu affinity, user must reload the instance for cpu affinity t
 
 If SFs are used for container, once SF is reloaded, its netdevice and rdma device should be assign to the net namespace.
 
-2.13 SFs with bonding (Optional)
+2.15 SFs with bonding (Optional)
 ===================================
 When physical port netdevice (aka uplink) representor is used with bonding driver, SF traffic flows through this bond interface.
 When user prefers such bonding configuration, user must follow below sequence.

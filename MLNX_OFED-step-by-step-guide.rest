@@ -177,7 +177,7 @@ $ echo mlx5_core.sf.5 > /sys/bus/auxiliary/drivers/mlx5_core.sf/bind
 ===========================================
 
 By default all the upper layer devices such as netdev, rdma, vdpa devices are disabled for the SF
-which are located on the eswitch PF.
+for the controller = 0.
 
 NOTE: This step is not applicable for the SFs located on the external controller.
 

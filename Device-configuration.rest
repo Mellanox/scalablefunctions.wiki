@@ -29,9 +29,11 @@ When using DPU Bluefield-2, DPU software hotplug and unplug a scalable function 
 To use scalable functions in the external host system which managed by DPU software, user must perform SF configuration in the external bare-metal host PF where containers use the SF.
 
 DPU device support matrix and config
----------------------------------
+------------------------------------
+
 .. list-table:: Device support matrix
    :widths: 10 10 15 15 8 20 20
+   :header-rows: 1
 
    * - Device
      - Minimum firmware version
@@ -75,10 +77,12 @@ DPU device support matrix and config
      - 16
      - PF_BAR2_ENABLE=0 PER_PF_NUM_SF=1 PF_TOTAL_SF=480 PF_SF_BAR_SIZE=10 SRIOV_EN=0
      - PF_BAR2_ENABLE=0 PER_PF_NUM_SF=1 PF_TOTAL_SF=4 SRIOV_EN=1 NUM_OF_VFS=16
+
 Connect-X device support matrix and config
----------------------------------
+-------------------------------------------
 .. list-table:: Device support matrix
    :widths: 10 15 15 8 20
+   :header-rows: 1
 
    * - Device
      - Minimum firmware version

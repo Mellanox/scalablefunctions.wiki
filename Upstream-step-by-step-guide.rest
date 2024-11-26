@@ -225,7 +225,26 @@ Or
 
   $ devlink port function set pci/0000:06:00.0/32768 hw_addr 00:00:00:00:88:88
 
-3.8 Configure OVS
+3.8 Set the number of netdev channels (optional)
+================================================
+The default maximum number of channels for SFs is 8, it can be changed.
+"max_io_eqs" can be used to set the maximum number of channels.
+::
+
+  $ devlink port function set pci/0000:03:00.0/32768 max_io_eqs 16
+
+- If max_io_eqs is 0 then the netdev won't be created.
+- If max_io_eqs is not set, the default is 8.
+- For all other max_io_eqs values, the max combined queues will depend on the number of cores and SF completion EQs.
+
+In this example, when number of channels is set to 16, activated SF's netdev will show 16 channels.
+Such as,
+
+::
+
+   $ ethtool -l <sf_netdev>
+
+3.9 Configure OVS
 =======================================================
 ::
 
@@ -236,7 +255,7 @@ Or
   $ ovs-vsctl add-port network1 ens2f0np0
   $ ip link set dev ens2f0np0 up
 
-3.9  Now activate the SF
+3.10  Now activate the SF
 =========================
 Activating the SF results in creating an auxiliary device and initiating driver load sequence for netdevice, rdma and vdpa devices.
 
@@ -250,7 +269,7 @@ In future, an explicit option will be added to deterministically add the netdev 
 
 $ devlink port function set pci/0000:06:00.0/32768 state active
 
-3.10 View the new state of the SF
+3.11 View the new state of the SF
 ================================
 ::
 
@@ -274,7 +293,7 @@ $ devlink port function set pci/0000:06:00.0/32768 state active
       }
     }
 
-3.11  View the auxiliary device of the SF
+3.12  View the auxiliary device of the SF
 =========================================
 View auxiliary devices and their associated protocol (net, rdma, vdpa devices).
 ::
@@ -300,7 +319,7 @@ View the devlink instance of the SF device:
   $ devlink dev show
   devlink dev show auxiliary/mlx5_core.sf.4
 
-3.12 Set all SF specific device parameters 
+3.13 Set all SF specific device parameters 
 ===========================================
 
 By default all the upper layer devices such as netdev, rdma, vdpa devices are disabled for the SF
@@ -322,32 +341,32 @@ If user wants to use only the vdpa device of the SF, only enable the vdpa auxili
  $ devlink dev param set auxiliary/mlx5_core.sf.4 name enable_vnet value true cmode driverinit
  $ devlink dev reload auxiliary/mlx5_core.sf.4
 
-3.13 View the port and netdevice associated with the SF
+3.14 View the port and netdevice associated with the SF
 =======================================================
 ::
 
   $ devlink port show auxiliary/mlx5_core.sf.4/1
   auxiliary/mlx5_core.sf.4/1: type eth netdev enp60s0f0s88 flavour virtual splittable false
 
-3.14 View the RDMA device for the SF
+3.15 View the RDMA device for the SF
 ====================================
 ::
 
   $ rdma dev show
   $ ls /sys/bus/auxiliary/devices/mlx5_core.sf.4/infiniband/
 
-3.15 How to use SF devices (RDMA, netdev, vdpa)
+3.16 How to use SF devices (RDMA, netdev, vdpa)
 ===============================================
 
-3.15.1 netdevice and RDMA Device of the SF
+3.16.1 netdevice and RDMA Device of the SF
 ===========================================
 `netdev and RDMA device usage guide <https://github.com/Mellanox/scalablefunctions/wiki/Upstream-how-to-use-SF-netdev-and-rdma-device>`_.
 
-3.15.2 VDPA device of the SF
+3.16.2 VDPA device of the SF
 =============================
 `vdpa device usage guide <https://github.com/Mellanox/scalablefunctions/wiki/Upstream-how-to-use-SF-kernel-vdpa-device>`_.
 
-3.16 Deactivate SF
+3.17 Deactivate SF
 ==================
 Once SF usage is complete, deactivate the SF. This will trigger driver unload in the host system.
 Once SF is deactivated, its operational state will change to be "detached".
@@ -358,7 +377,7 @@ This ensures a graceful hot unplug.
 
   $ devlink port function set pci/0000:06:00.0/32768 state inactive
 
-3.17 Delete SF
+3.18 Delete SF
 ==============
 Finally once the state is "inactive" and operational state is "detached", user can safely delete the SF.
 For faster provisioning, a user can reconfigure and active the SF again without deletion.
